@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Risk Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .medical-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: capitalize;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .input-group input:hover {
+            border-color: #cbd5e0;
+        }
+
+        .submit-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .info-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .info-section h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .info-section p {
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .features-help {
+            background: #f8fafc;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .features-help h4 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .features-help ul {
+            color: #4a5568;
+            line-height: 1.8;
+            padding-left: 20px;
+        }
+
+        .features-help li {
+            margin-bottom: 5px;
+        }
+
+        .progress-indicator {
+            width: 100%;
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+                margin: 10px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .submit-btn {
+                padding: 15px 40px;
+                font-size: 1rem;
+            }
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element">🩺</div>
+        <div class="floating-element">💚</div>
+        <div class="floating-element">🧬</div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="medical-icon">🩺</div>
+            <h1>Breast Cancer Risk Assessment</h1>
+            <p>Advanced medical data analysis for early detection and prevention. Please enter the required medical measurements below for personalized risk evaluation.</p>
+        </div>
+
+        <div class="info-section">
+            <h3>🛡️ Early Detection Saves Lives</h3>
+            <p>This assessment uses advanced machine learning algorithms to analyze cellular characteristics and provide risk insights based on medical research data.</p>
+        </div>
+
+        <div class="features-help">
+            <h4>📋 Required Measurements:</h4>
+            <ul>
+                <li><strong>Mean Radius:</strong> Average distance from center to perimeter</li>
+                <li><strong>Mean Texture:</strong> Standard deviation of gray-scale values</li>
+                <li><strong>Mean Perimeter:</strong> Average perimeter of the cell nucleus</li>
+                <li><strong>Mean Area:</strong> Average area of the cell nucleus</li>
+                <li><strong>Mean Smoothness:</strong> Average local variation in radius lengths</li>
+                <li><strong>Mean Compactness:</strong> Average (perimeter² / area - 1.0)</li>
+                <li><strong>Mean Concavity:</strong> Average severity of concave portions</li>
+                <li><strong>Mean Symmetry:</strong> Average symmetry of the cell nucleus</li>
+            </ul>
+        </div>
+
+        <div class="progress-indicator">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <form method="POST" action="/predict" id="predictionForm">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="mean_radius">🔵 Mean Radius</label>
+                    <input type="number" name="mean radius" id="mean_radius" step="0.001" required placeholder="e.g., 14.127">
+                </div>
+                <div class="input-group">
+                    <label for="mean_texture">🎨 Mean Texture</label>
+                    <input type="number" name="mean texture" id="mean_texture" step="0.001" required placeholder="e.g., 19.289">
+                </div>
+                <div class="input-group">
+                    <label for="mean_perimeter">📐 Mean Perimeter</label>
+                    <input type="number" name="mean perimeter" id="mean_perimeter" step="0.001" required placeholder="e.g., 91.97">
+                </div>
+                <div class="input-group">
+                    <label for="mean_area">📏 Mean Area</label>
+                    <input type="number" name="mean area" id="mean_area" step="0.001" required placeholder="e.g., 654.9">
+                </div>
+                <div class="input-group">
+                    <label for="mean_smoothness">🔄 Mean Smoothness</label>
+                    <input type="number" name="mean smoothness" id="mean_smoothness" step="0.001" required placeholder="e.g., 0.09636">
+                </div>
+                <div class="input-group">
+                    <label for="mean_compactness">⚪ Mean Compactness</label>
+                    <input type="number" name="mean compactness" id="mean_compactness" step="0.001" required placeholder="e.g., 0.10590">
+                </div>
+                <div class="input-group">
+                    <label for="mean_concavity">🌙 Mean Concavity</label>
+                    <input type="number" name="mean concavity" id="mean_concavity" step="0.001" required placeholder="e.g., 0.08902">
+                </div>
+                <div class="input-group">
+                    <label for="mean_symmetry">⚖️ Mean Symmetry</label>
+                    <input type="number" name="mean symmetry" id="mean_symmetry" step="0.001" required placeholder="e.g., 0.1812">
+                </div>
+            </div>
+
+            <div class="submit-container">
+                <button type="submit" class="submit-btn">
+                    🧬 Analyze Risk Factors
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Progress bar functionality
+        const inputs = document.querySelectorAll('input[type="number"]');
+        const progressBar = document.getElementById('progressBar');
+
+        function updateProgress() {
+            let filledInputs = 0;
+            inputs.forEach(input => {
+                if (input.value.trim() !== '') {
+                    filledInputs++;
+                }
+            });
+            
+            const progress = (filledInputs / inputs.length) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener('input', updateProgress);
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+
+        // Form submission animation
+        document.getElementById('predictionForm').addEventListener('submit', function(e) {
+            const submitBtn = document.querySelector('.submit-btn');
+            submitBtn.innerHTML = '🔄 Analyzing...';
+            submitBtn.disabled = true;
+            
+            // Add a small delay for better UX (remove this in production)
+            setTimeout(() => {
+                submitBtn.innerHTML = '✅ Analysis Complete';
+            }, 1000);
+        });
+
+        // Add smooth scrolling for better mobile experience
+        window.addEventListener('scroll', function() {
+            const container = document.querySelector('.container');
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            container.style.transform = `translateY(${rate}px)`;
+        });
+
+        // Input validation and formatting
+        inputs.forEach(input => {
+            input.addEventListener('input', function() {
+                // Remove any non-numeric characters except decimal point and minus
+                this.value = this.value.replace(/[^0-9.-]/g, '');
+                
+                // Ensure only one decimal point
+                const parts = this.value.split('.');
+                if (parts.length > 2) {
+                    this.value = parts[0] + '.' + parts.slice(1).join('');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
